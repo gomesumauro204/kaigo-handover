@@ -3,45 +3,71 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Noto Sans JP", system-ui, sans-serif;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
 
-  --color-brand-50:  #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #bfdbfe;
-  --color-brand-300: #93c5fd;
-  --color-brand-400: #60a5fa;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #1e3a8a;
+  /* ── プライマリ（紺） ── */
+  --color-primary-50:  #eef2f7;
+  --color-primary-100: #d5e0ed;
+  --color-primary-200: #a8c0d9;
+  --color-primary-300: #7a9fc4;
+  --color-primary-400: #4d7faf;
+  --color-primary-500: #2d5f8e;
+  --color-primary-600: #1e4a73;
+  --color-primary-700: #163858;
+  --color-primary-800: #0e263e;
+  --color-primary-900: #071524;
 
-  --color-surface:         #f8fafc;
+  /* ── レイアウト ── */
+  --color-sidebar-bg:      #1c2b3a;
+  --color-sidebar-hover:   #253647;
+  --color-sidebar-active:  #2d4a63;
+  --color-sidebar-text:    #b8cfe4;
+  --color-sidebar-text-active: #e8f0f8;
+  --color-sidebar-border:  #243448;
+
+  /* ── サーフェス ── */
+  --color-surface:         #f0f2f5;
   --color-surface-raised:  #ffffff;
-  --color-surface-overlay: #f1f5f9;
-  --color-border:          #e2e8f0;
-  --color-muted:           #64748b;
-  --color-foreground:      #0f172a;
+  --color-surface-overlay: #e4e8ed;
+  --color-border:          #c8cfd8;
+  --color-muted:           #5a6778;
+  --color-foreground:      #1a2332;
 }
 
 .dark {
-  --color-surface:         #0a0f1a;
-  --color-surface-raised:  #111827;
-  --color-surface-overlay: #1e293b;
-  --color-border:          #334155;
-  --color-muted:           #94a3b8;
-  --color-foreground:      #f1f5f9;
+  --color-sidebar-bg:      #111a24;
+  --color-sidebar-hover:   #1a2736;
+  --color-sidebar-active:  #223349;
+  --color-sidebar-text:    #8aa8c4;
+  --color-sidebar-text-active: #d0e4f4;
+  --color-sidebar-border:  #182230;
+
+  --color-surface:         #0d1520;
+  --color-surface-raised:  #162030;
+  --color-surface-overlay: #1e2d40;
+  --color-border:          #2a3d52;
+  --color-muted:           #7a96b0;
+  --color-foreground:      #d8e8f4;
 }
 
 @layer base {
-  * { @apply border-border; }
-  body { @apply bg-surface text-foreground font-sans antialiased; }
-  ::selection { @apply bg-brand-500/25; }
+  * { @apply border-border; box-sizing: border-box; }
+  html { font-size: 15px; }
+  body {
+    @apply bg-surface text-foreground font-sans antialiased;
+    line-height: 1.6;
+  }
+  ::selection { background-color: #2d5f8e33; }
 }
 
 @layer utilities {
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: var(--color-border) transparent;
+  }
+  /* 印刷時はサイドバーを非表示 */
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white !important; font-size: 12pt; }
   }
 }
